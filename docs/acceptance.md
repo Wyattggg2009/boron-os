@@ -36,3 +36,11 @@
 - Open Explorer → Local Files (device), choose a non-sensitive Downloads folder, grant read access, browse subfolders, search and preview a local text file and image.
 - Check a supported audio/video file; playback depends on browser codecs. Try compatibility folder selection and individual file selection.
 - Disconnect, close, and sign out; verify local selections and previews disappear. Reopening requires selection again. Verify no cloud file records or storage objects were created by local viewing. Confirm original files are unchanged.
+
+## Charlotte 1.2.0 build 1200 acceptance
+- Reload and confirm Build 1200; sign into the existing owner account and verify Amelia/Benjamin data remains accessible.
+- Use a disposable local test folder. Open writable folder, create a new text file and folder, copy a test file, edit the text, confirm Save original and verify it in ChromeOS Files. Confirm Save As and original modification detection. Deny permission, try compatibility selection, disconnect and sign out. Verify nothing is uploaded automatically.
+- Writer: save, reopen, enable autosave, preview headings, export Markdown, print to PDF. Check local import/Save As.
+- Sheets: enter 2 and 3 in A1/A2 and =SUM(A1:A2)*2 in B1; expect 10. Check divide-by-zero and circular refs, worksheet tabs, CSV import/export and charts.
+- Slides: add, edit, duplicate, present and export slides; print to PDF. Calendar: create, edit and trash a dated event. Notebook: add pages, save and reopen. Planner: create/move task cards. Whiteboard: draw, undo and export PNG. PDF: choose a known safe local PDF and open native viewer.
+- Office Backup: export saved sample records and restore copies. Trash and restore a sample. Confirm private records cannot be seen by a different approved member and maintenance denies member access. Review any errors and the existing password protection warning.
