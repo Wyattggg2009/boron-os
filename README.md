@@ -1,37 +1,38 @@
-# Boron OS — Amelia
-**Generation 1 / Version 1.0.0 / Build 1001 — completion candidate**
+# Boron OS — Benjamin
+**Generation 1 / Version 1.1.0 / Build 1100 — development preview**
 
 Your world. Redefined.
 
-Independent browser-based OS. No local installation or terminal required. Built-in applications: Explorer (text files and folder labels), Notes, Tasks, Calculator, Clock, Browser (external tabs), Settings, Setup Wizard, Task Manager, App Store (catalog and pinning), Recovery, Terminal, Update Center, Help Center, System Info, and owner-only Administration.
+Benjamin builds on Amelia's browser desktop, keeping the same account and workspace data. No terminal, npm or local installation is required.
 
-## What's new in build 1001
-- Five-step setup wizard; existing account preferences preserved.
-- Arctic desktop polish, adjustable text size and reduced motion, five wallpapers and time-adaptive wallpaper, floating or edge taskbar, selectable app pins and desktop shortcuts.
-- Three virtual desktops, snap/minimize/maximize/restore and opt-in automatic layout snapshots, stored privately in the existing workspace table.
-- Search app names and loaded notes, files and task titles.
-- Notes and text-file recycle bin, restore, confirmed permanent deletion, download and folder labels.
-- Recovery: JSON export and additive import of supported items, without overwriting existing records.
-- Simulated Terminal, Help and Update Center.
-- Optional app-opening sound, local notification history, do not disturb and operating profiles. Safe mode limits available apps; focus/gaming hide widgets and shortcuts; night dims the interface; low-power reduces motion.
-- In-memory access-token renewal with retry throttling, sign-out cleanup, safe app IDs and role-change handling.
-- Cache version bumped to 1001; no private API responses cached.
-- No database migrations, existing data edits or paid services required for this update.
+## Benjamin features
+- Explorer: five default virtual drives, custom drives, nested folders, breadcrumbs, search, sorting, favorites, rename, move, copy/paste files, recycle bin and restore.
+- Existing Amelia text files remain in Personal (C:); their original metadata is retained. Text editing, download and up to three earlier text versions (subject to record size limits).
+- Private binary uploads and downloads through the dedicated Supabase Storage bucket, image and text previews, pending-upload recovery, and confirmed permanent deletion via the Storage API.
+- Storage Manager: lists private object usage, loaded metadata sizes, 20 MiB per-file bucket limit and 200 MiB client advisory budget. Virtual drives share the same cloud allocation; the budget is not a server-wide cap.
+- App Store: search, enable/disable optional built-in apps without erasing data, pin apps and shortcuts; core apps stay enabled.
+- Web Apps: save and launch HTTPS website shortcuts externally, without executing third-party code in Boron.
+- Existing five-step setup, three desks, layout restoration, notes/tasks, recovery, terminal, help, settings, owner maintenance controls and PWA shell remain available.
+- No paid services were activated.
 
-## Open the development preview
-Repository Settings > Pages should deploy from `amelia-dev`, / (root). Once GitHub confirms deployment, visit https://wyattggg2009.github.io/boron-os/. Sign in with your approved account or explore the temporary demo. Demo data is lost on reload. A newly deployed build may need a reload; open Update Center to see the published build.
+## Open the preview
+GitHub Pages should continue deploying from `amelia-dev`, root folder. Visit https://wyattggg2009.github.io/boron-os/ after deployment; reload and check Update Center for build 1100. Existing accounts and their passwords are unchanged. Demo files are temporary and never uploaded.
 
-Production `main` remains separate until browser acceptance and owner approval.
-
-## Owner and membership setup
-The dedicated Supabase project is Boron OS (pvjeuwijvqymbgxhbaug). The foundation migration has already been applied. Do not run it twice. Your existing approved account remains unchanged. New accounts must be created and confirmed in the trusted Supabase dashboard and explicitly provisioned in public.boron_members. Never assign an owner based on signup order. Only approved members have data access; maintenance locks members out while the owner can enter.
-Browser code uses the publishable key only. Credentials stay private. Session and refresh tokens remain in memory. Reload requires sign-in again. Ambient is not a security lock: sign out when leaving a device unattended.
+## Database and storage
+The dedicated Supabase project is Boron OS (`pvjeuwijvqymbgxhbaug`). The Benjamin migration has already created a private `boron-files` bucket with a 20 MiB object limit. Do not run the migration again. Object keys use the authenticated user's UUID and a generated file UUID. Authenticated storage SELECT/INSERT/DELETE policies check the user path, approved membership and maintenance status. No public or overwrite policy is added. Existing workspace RLS is unchanged. Never manipulate actual storage objects via SQL; use the Storage API. Only the publishable key is present in the browser.
 
 ## Validation
-- JavaScript syntax and HTML ID references checked.
-- Fourteen simulated DOM/API smoke checks passed; see tests/smoke.cjs.
-- The unchanged database foundation previously passed transactional RLS tests and a Supabase security advisor check.
-- No real browser/device, accessibility, PWA installation or end-to-end authentication testing was performed for build 1001. Follow docs/acceptance.md before promoting to stable main.
+- JavaScript and service worker syntax parsed, HTML ID references checked.
+- 23 simulated DOM/API checks passed, covering Amelia regression, drive/folder paths, cycle and duplicate-name checks, binary storage lifecycle, trash/restore, text history, application controls and session cleanup.
+- Private bucket configuration and three storage policies verified. Transactional synthetic metadata SELECT/INSERT checks passed for owner access, locked-member denial, cross-account isolation and unapproved-user denial. Test fixtures rolled back; no actual file bytes uploaded.
+- SQL DELETE testing was blocked by Supabase's direct storage deletion safeguard; actual Storage API deletion and upload/download require browser acceptance. The simulated storage requests are not a real backend network test.
+- Supabase Security Advisor reports leaked-password protection disabled. See https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection. Authentication settings were left unchanged.
 
-## Known limits
-Text files only (60 KB import limit); folder labels are not hierarchical filesystem folders. Notes require explicit save. The workspace fetch is limited to 1000 items. Layout restore is opt-in and debounced; very recent changes may not be saved on sign-out. Backups are plaintext; imports create new copies of supported non-trash records only, up to 200 items, and may partially succeed if interrupted. No offline private-data cache or offline sync; the offline shell can run the temporary demo. The App Store is a built-in registry, not an installer. The Browser opens external tabs and is not a separate browser engine. Search covers loaded item titles, not the whole internet or file contents. Weather-adaptive wallpapers, full account/device management, push notifications, advanced Office, binary storage, integrations, server/calling/AI/gaming and console-specific support are later work. Some system profiles are labels only. Ambient does not lock the device or keep ChromeOS awake by itself. Maintenance protects backend access, not public static files. Public assets and already loaded client content may remain visible until the next access check. Update detection checks current Pages metadata, not unpublished releases.
+## Limits and safety
+- Binary files are private; no external sharing, signed links, encrypted vault, ZIP extraction, binary version history or complete binary backup yet. Export JSON contains metadata and text, not binary contents. Download binaries separately.
+- Only safe image/text types are previewed; other formats download. Files are not executed by Boron.
+- Workspace load is capped at 10,000 records. Folder structure and duplicate prevention are client-managed; concurrent editing on multiple devices can cause conflicts. Folder/drive permanent deletion requires empty children, including trash; restore the folder and empty it first if needed.
+- Uploading is two-step (metadata and object); interrupted transfers may leave pending records. Recovery can verify an uploaded pending object. Storage usage is subject to actual provider quotas, bandwidth and other services. Advisory budget is not a hard billing limit.
+- Offline shell and temporary demo are available; no offline private file cache or sync. PWA support varies by browser.
+- App management controls bundled applications, not arbitrary native software. Web shortcuts open external browser tabs.
+- End-to-end Chromium/Chromebook/mobile testing is pending. Stable main is not promoted yet. Follow docs/acceptance.md.
