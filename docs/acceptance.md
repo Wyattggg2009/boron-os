@@ -31,3 +31,8 @@
 - With a separate approved test member (only if authorized), verify each account cannot access the other's objects and maintenance blocks member access. Verify the owner's existing account still works. Never expose real credentials.
 - Verify mobile layout, ChromeOS PWA shell, demo isolation and logout cleanup. No actual private file bytes are cached by the shell.
 - Review leaked-password protection warning and real storage quotas in Supabase before stable promotion.
+
+## Build 1101 local file acceptance
+- Open Explorer → Local Files (device), choose a non-sensitive Downloads folder, grant read access, browse subfolders, search and preview a local text file and image.
+- Check a supported audio/video file; playback depends on browser codecs. Try compatibility folder selection and individual file selection.
+- Disconnect, close, and sign out; verify local selections and previews disappear. Reopening requires selection again. Verify no cloud file records or storage objects were created by local viewing. Confirm original files are unchanged.
