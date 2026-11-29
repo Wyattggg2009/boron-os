@@ -1,0 +1,11 @@
+# Amelia acceptance checklist (manual, not yet run)
+- Open the Pages preview, skip startup, enter demo. No browser console errors.
+- Open Explorer and Notes, move/resize/snap windows, switch desks, minimize/restore/close.
+- Calculator: 12 + 7 = 19; 8 / 2 = 4; division by zero displays Error.
+- Set theme, color, taskbar position, device name and inactivity timeout. Verify changes.
+- Add note, task, text file; edit and delete; export JSON. Demo data should vanish on reload.
+- Add your owner account through the Supabase dashboard as documented. Sign in and save a note. Sign out, sign back in, verify persistence.
+- With a separately approved member account, confirm maintenance denies workspace access. Unlock as owner, verify member can save their own note but cannot read owner's note or access Administration. Lock again and verify API denies member reads/writes.
+- Sign out; verify private UI and data are cleared. Reload; sign-in is required.
+- Test ChromeOS, phone browser, keyboard navigation and reduced motion. Confirm offline shell loads after successful service-worker installation; private data is not cached. Check PWA installation on supported browser.
+- Do not merge until failures are resolved and owner approves preview.
