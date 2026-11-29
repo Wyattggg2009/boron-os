@@ -1,36 +1,37 @@
 # Boron OS — Amelia
-**Generation 1 / Version 1.0.0 / Build 1000 — development preview**
+**Generation 1 / Version 1.0.0 / Build 1001 — completion candidate**
 
 Your world. Redefined.
 
-Independent browser-based OS. No local installation or terminal required. Built-in applications: Explorer (text files only), Notes, Tasks, Calculator, Clock, Browser (external tabs), Settings, Task Manager, App Store (catalog), System Info, and owner-only Administration.
+Independent browser-based OS. No local installation or terminal required. Built-in applications: Explorer (text files and folder labels), Notes, Tasks, Calculator, Clock, Browser (external tabs), Settings, Setup Wizard, Task Manager, App Store (catalog and pinning), Recovery, Terminal, Update Center, Help Center, System Info, and owner-only Administration.
 
-## Preview from Chromebook
-1. Open repository Settings > Pages. Choose Deploy from a branch, amelia-dev, / (root), then Save. This makes the development preview publicly reachable; only its temporary demo is available without an approved account.
-2. Visit https://wyattggg2009.github.io/boron-os/ after GitHub confirms deployment.
-3. Select Explore a temporary demo. Data is in memory and lost on reload. Test desktop, snapping, switching desks, calculator and ambient mode.
-4. Production main remains separate until preview acceptance.
+## What's new in build 1001
+- Five-step setup wizard; existing account preferences preserved.
+- Arctic desktop polish, adjustable text size and reduced motion, five wallpapers and time-adaptive wallpaper, floating or edge taskbar, selectable app pins and desktop shortcuts.
+- Three virtual desktops, snap/minimize/maximize/restore and opt-in automatic layout snapshots, stored privately in the existing workspace table.
+- Search app names and loaded notes, files and task titles.
+- Notes and text-file recycle bin, restore, confirmed permanent deletion, download and folder labels.
+- Recovery: JSON export and additive import of supported items, without overwriting existing records.
+- Simulated Terminal, Help and Update Center.
+- Optional app-opening sound, local notification history, do not disturb and operating profiles. Safe mode limits available apps; focus/gaming hide widgets and shortcuts; night dims the interface; low-power reduces motion.
+- In-memory access-token renewal with retry throttling, sign-out cleanup, safe app IDs and role-change handling.
+- Cache version bumped to 1001; no private API responses cached.
+- No database migrations, existing data edits or paid services required for this update.
 
-## Owner setup
-The independent Supabase project is Boron OS (pvjeuwijvqymbgxhbaug). The foundation migration has already been applied there. Do not run the migration a second time.
-In Supabase Dashboard > Authentication > Users, add your own user with your own email and strong password. Verify the email / auto-confirm only your own address as appropriate. Keep credentials private.
-Copy the UUID of your own verified user. In SQL Editor run the following, replacing YOUR-USER-UUID with that exact UUID:
-```sql
-insert into public.boron_members(user_id,role)
-values ('YOUR-USER-UUID','owner');
-```
-Never assign owner based on who signs up first. Membership provisioning is manual through the trusted dashboard. Maintenance starts locked. Owners can sign in during maintenance; ordinary members cannot access their cloud workspace until the owner unlocks it. Use Authentication settings to disable public signups if desired; unapproved accounts cannot access Boron tables.
-The browser uses the publishable key only. No privileged keys are needed. User sessions are in memory; refresh or expiry requires signing in again.
+## Open the development preview
+Repository Settings > Pages should deploy from `amelia-dev`, / (root). Once GitHub confirms deployment, visit https://wyattggg2009.github.io/boron-os/. Sign in with your approved account or explore the temporary demo. Demo data is lost on reload. A newly deployed build may need a reload; open Update Center to see the published build.
+
+Production `main` remains separate until browser acceptance and owner approval.
+
+## Owner and membership setup
+The dedicated Supabase project is Boron OS (pvjeuwijvqymbgxhbaug). The foundation migration has already been applied. Do not run it twice. Your existing approved account remains unchanged. New accounts must be created and confirmed in the trusted Supabase dashboard and explicitly provisioned in public.boron_members. Never assign an owner based on signup order. Only approved members have data access; maintenance locks members out while the owner can enter.
+Browser code uses the publishable key only. Credentials stay private. Session and refresh tokens remain in memory. Reload requires sign-in again. Ambient is not a security lock: sign out when leaving a device unattended.
 
 ## Validation
-- Repository JavaScript parsed successfully and referenced HTML element IDs exist.
-- Database RLS enabled for all three tables; anon has no read privileges, authenticated users cannot insert memberships or system state.
-- Transactional SQL tests passed for owner access, maintenance enforcement, member isolation, unauthorized maintenance modification and outsider denial; fixtures rolled back.
-- Supabase security advisor returned no lints at check time.
-- Manual browser UI, real account sign-in, API networking, device compatibility, accessibility and PWA installation remain to be tested. This is not a certified stable release.
+- JavaScript syntax and HTML ID references checked.
+- Fourteen simulated DOM/API smoke checks passed; see tests/smoke.cjs.
+- The unchanged database foundation previously passed transactional RLS tests and a Supabase security advisor check.
+- No real browser/device, accessibility, PWA installation or end-to-end authentication testing was performed for build 1001. Follow docs/acceptance.md before promoting to stable main.
 
-## Known limitations
-Text files only; no nested folders or binary uploads. Notes and tasks save to private cloud with an active approved login. No offline private data caching or sync; offline shell supports temporary demo. Export JSON only, not restoration. App Store is a built-in launcher/catalog. No third-party app installation. Browser opens external tabs, not a real browser engine. Three virtual desktops; no layout persistence. No background calls, push notifications, advanced security vault, AI, office editors, gaming, console-specific edition or personal server yet. Ambient mode does not lock the device or guarantee background operation. Owner maintenance blocks cloud access, not static public assets. Existing cached data in another member's browser may remain visible until its next access check. Do not treat the preview as a secure device lock. The system is a web application, not a replacement for ChromeOS.
-
-## Release gate
-Complete the browser checklist in docs/acceptance.md before merging and selecting main as the stable GitHub Pages source. No paid services activated.
+## Known limits
+Text files only (60 KB import limit); folder labels are not hierarchical filesystem folders. Notes require explicit save. The workspace fetch is limited to 1000 items. Layout restore is opt-in and debounced; very recent changes may not be saved on sign-out. Backups are plaintext; imports create new copies of supported non-trash records only, up to 200 items, and may partially succeed if interrupted. No offline private-data cache or offline sync; the offline shell can run the temporary demo. The App Store is a built-in registry, not an installer. The Browser opens external tabs and is not a separate browser engine. Search covers loaded item titles, not the whole internet or file contents. Weather-adaptive wallpapers, full account/device management, push notifications, advanced Office, binary storage, integrations, server/calling/AI/gaming and console-specific support are later work. Some system profiles are labels only. Ambient does not lock the device or keep ChromeOS awake by itself. Maintenance protects backend access, not public static files. Public assets and already loaded client content may remain visible until the next access check. Update detection checks current Pages metadata, not unpublished releases.
