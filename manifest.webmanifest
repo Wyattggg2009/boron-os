@@ -1,0 +1,18 @@
+{
+  "name": "Boron OS — Amelia",
+  "short_name": "Boron OS",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf2ff",
+  "theme_color": "#eaf2ff",
+  "icons": [
+    {
+      "src": "assets/boron.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
