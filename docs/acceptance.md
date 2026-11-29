@@ -44,3 +44,11 @@
 - Sheets: enter 2 and 3 in A1/A2 and =SUM(A1:A2)*2 in B1; expect 10. Check divide-by-zero and circular refs, worksheet tabs, CSV import/export and charts.
 - Slides: add, edit, duplicate, present and export slides; print to PDF. Calendar: create, edit and trash a dated event. Notebook: add pages, save and reopen. Planner: create/move task cards. Whiteboard: draw, undo and export PNG. PDF: choose a known safe local PDF and open native viewer.
 - Office Backup: export saved sample records and restore copies. Trash and restore a sample. Confirm private records cannot be seen by a different approved member and maintenance denies member access. Review any errors and the existing password protection warning.
+
+## Daniel 1.3.0 build 1300 acceptance
+- Confirm Update Center shows 1300 and old files, settings and Office records are accessible.
+- With two consenting approved test accounts, opt in to Messages, exchange non-sensitive test text, verify sent/read states and unread notices. Verify a third unrelated approved account cannot retrieve the conversation, opt-out prevents new messages, and maintenance blocks ordinary members. Never use real private messages as fixtures.
+- Save/edit/search a test contact and a mail draft; verify saving does not send email and CSV export works.
+- Register a personal Microsoft SPA as described in README. Open the independent Outlook tab, verify exact redirect and public client ID, consent, connected identity, inbox and sent items, safe text rendering. Test canceling a send. Only send to your own explicitly chosen test address if you want to verify real delivery. Disconnect and verify mailbox cleared. Revoke consent if desired.
+- Save your own verified The Pack URL and verify external launch. No native calls or shared account integration in this preview.
+- Check mobile and Chromebook layout, session logout, polling, PWA, existing local writing and cloud storage behavior. Review the password protection warning.
