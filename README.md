@@ -1,33 +1,43 @@
-# Boron OS — Charlotte
-**Generation 1 / Version 1.2.0 / Build 1200 — development preview**
+# Boron OS — Daniel
+**Generation 1 / Version 1.3.0 / Build 1300 — development preview**
 
 Your world. Redefined.
 
-Charlotte extends Benjamin and Amelia with local write access and an integrated productivity suite. The existing Supabase project, accounts, workspace data, private cloud storage and maintenance controls are preserved.
+Daniel adds native communication and an optional personal Outlook connection to the existing Amelia, Benjamin and Charlotte workspace. Your accounts and existing data remain in place. No paid services have been activated.
 
-## Local Files: read and write
-Open Explorer → Local Files (device) → Open writable folder, and approve the browser's read/write request. Browse selected folders, preview supported files, create new local folders and empty text files, copy files into the selected folder, edit UTF-8 text (up to 512 KB), and explicitly Save original or Save As. Existing names are checked before new files/folders are created. Original text replacement asks for confirmation, checks for external modifications, and preserves UTF-8 BOM and consistent CRLF line endings where detected. No local deletion or renaming is offered. Local handles are session-only; no automatic local file upload or cloud synchronization occurs. Browser support and OS-restricted directories apply. If direct folder writing is unavailable, choose individual files and save a separate copy through the picker or browser download. Copies and other supported exports are separate actions. Local writes can create empty files if interrupted after creation; filesystem changes by another app can race with collision checks.
+## Communication Center
+- **Messages:** opted-in Boron members can discover each other by display name and exchange private one-to-one text messages. Message bodies are limited to 4,000 characters. The app polls while open, displays Sent/Read, and loads bounded conversation history. Turning off the chat profile stops new incoming/outgoing messages, without erasing history. Opt-in directory entries do not expose email addresses. No group chat, attachments, background push, end-to-end encryption, blocking controls or native voice/video calls yet. Only participants can read conversations through the authenticated data API; this is not protection against privileged database operators.
+- **Contacts:** private address book with name, email, phone, notes, favorites, search and CSV export.
+- **Mail:** private cloud drafts, copy draft and a separate Microsoft-authorized Outlook client. No message is sent by saving a draft.
+- **Calls:** optional external HTTPS shortcut to your verified The Pack website. Not a shared login, call relay or native call integration.
+- **Notifications:** unread message indicator, generic new-message notices, and session notification history, with existing do-not-disturb settings. Polling is limited to visible connected sessions; closed/suspended tabs do not reliably receive notifications.
 
-## Charlotte Office
-Open Office from Launchpad or the desktop.
-- Writer: text/Markdown-style headings and lists, template, word count, page preview, local text import, local Save As, Markdown export and browser print/PDF.
-- Sheets: 20 rows × 8 columns per worksheet, up to 6 sheets, cell references, arithmetic, SUM/AVERAGE/AVG/MIN/MAX/COUNT and ranges, bounded formula engine (no eval), error handling, CSV import/export, simple column bar chart, workbook JSON export.
-- Slides: up to 30 text slides, three themes, add/duplicate/delete, presentation navigation, HTML export and print/PDF.
-- Calendar: month view, date/time events, details, editing and trash.
-- Notebook: multi-page notebooks, up to 25 pages, Markdown export.
-- Planner: three-column task board, due dates, priorities, status, CSV export.
-- Whiteboard: drawing canvas, pen color/width, undo/clear, PNG and JSON export.
-- PDF: select a local PDF and launch the browser's native viewer in a separate tab, save a copy. No PDF editing or merging.
-- Productivity Trash and Office Backup: restore/delete records, JSON backup and validated restore as new copies (up to 100 records per import).
-- Saved productivity records use existing per-account RLS and maintenance policies; explicit Save plus optional autosave after the first manual save for the document-style editors. Unsaved drafts may be lost when closing/reloading; autosave is not an offline queue. Simultaneous edits may conflict.
+## Personal Outlook setup (one-time, manual)
+Boron Mail uses the Microsoft identity platform authorization code flow with PKCE and delegated Microsoft Graph access. A Microsoft application registration is required; we have not created one or connected an actual mailbox.
+1. Sign in to https://entra.microsoft.com/ and open App registrations → New registration, if your account/tenant permits registration.
+2. Name it Boron Mail. Choose Personal Microsoft accounts only (or an account type that includes personal Microsoft accounts).
+3. Add a **Single-page application (SPA)** redirect URI exactly: `https://wyattggg2009.github.io/boron-os/outlook.html` (use the exact URL displayed in the Mail client). Do not configure this as a Web redirect and do not create a client secret.
+4. Under API permissions, Microsoft Graph delegated permissions: User.Read, Mail.Read, Mail.Send. Consent may depend on account/tenant policies. No application-wide mail permissions are required.
+5. Copy the public Application (client) ID. Open Boron → Mail → Open Outlook connection, paste that ID and click Connect Microsoft account. Complete Microsoft's own sign-in and consent. An Outlook.com mailbox is required for mail features.
+6. Verify the connected identity, browse inbox and sent items, and compose a plain-text email. Sending asks for confirmation; Microsoft accepting a request does not guarantee delivery. If delivery is uncertain, check Sent before trying again.
+7. Disconnect or close the separate Mail tab when finished; signing out of the Boron desktop does not sign out this independent Outlook tab. Reconnect after token expiry. Revoke consent separately in the Microsoft account if desired.
 
-## Deploy
-GitHub Pages should continue deploying from `amelia-dev` (root). After deployment, open https://wyattggg2009.github.io/boron-os/ and reload. Update Center should show build 1200. No separate installation, npm or terminal is needed. Stable main is unchanged.
+The client uses HTTPS, a short-lived PKCE verifier/state in sessionStorage, and memory-only access tokens; it requests no persistent refresh token and never stores an email password or client secret. It renders mail as text and does not load external message images or execute HTML. Mail drafts in the Boron workspace are not automatically transferred to Outlook; copy/paste them deliberately. No scheduled or unattended sending, mailbox deletion, marking Outlook mail as read, attachments, or multi-recipient send. The separate Outlook tab can also be opened directly and has its own independent authorization; it does not use Boron's maintenance state. Use a trusted browser and be aware that GitHub Pages projects under the same host share a browser origin. Direct Outlook website access is available if Microsoft app registration is unavailable. Microsoft policies and mail-service limits apply.
+Official references:
+- https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow
+- https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app
+- https://learn.microsoft.com/en-us/graph/api/user-list-messages
+- https://learn.microsoft.com/en-us/graph/api/user-sendmail
 
-## Supabase and validation
-The additive Charlotte migration expands the allowed kinds in public.boron_items with document, spreadsheet, presentation, event, notebook, planner and whiteboard. No existing records or access policies were replaced. The migration is already applied; do not rerun it. Transactional synthetic tests verified all seven kinds, approved owner/member access, maintenance denial and cross-account isolation; fixtures rolled back. Existing private storage bucket and its policies are unchanged.
-42 simulated DOM/API checks passed, including previous regression checks, local write/abort protection, formulas, CSV, document save, calendar, slides, notebooks, planner, whiteboard, PDF controls and validated backup. JavaScript, service worker and HTML ID checks passed. Actual browser file access, writes, cloud API round trips, print/PDF, canvas rendering, media playback and PWA installation still need end-to-end browser acceptance.
-Security Advisor still reports leaked-password protection disabled; authentication settings remain unchanged.
+## Database and tests
+The additive migration in supabase/daniel-communication.sql has already been applied to the independent Boron database. It extends private item kinds (contact, maildraft) and creates two RLS-protected tables for profiles and direct messages. No existing records were replaced. Profiles are opt-in; only approved members who pass maintenance restrictions see the discoverable directory. Sender identity is enforced by RLS. Messages can only be read by their participants; the recipient alone can set a read receipt and neither client can edit bodies. Profile visibility and messaging stop when access is revoked. Removing membership cascades associated chat profile/messages, so preserve membership when retaining history.
+- 48 simulated desktop/API checks passed, plus 7 simulated Outlook checks. Run node tests/smoke.cjs and node tests/mail-smoke.cjs in a Node environment if available; Chromebook users need not install Node.
+- Transactional SQL tests verified participant access, sender spoofing denial, recipient-only receipts, body edit denial, hidden profiles, opt-out, maintenance and unapproved access. All synthetic test fixtures rolled back.
+- Real multi-account messaging, Microsoft app registration/sign-in/consent, mailbox read/send and browser acceptance remain untested. No actual email or message was sent to a real recipient during testing.
+- Security Advisor still flags disabled leaked-password protection. Existing authentication configuration is unchanged.
 
-## Limits
-This is a first working productivity preview, not full Microsoft Office compatibility. Native DOCX/XLSX/PPTX import/export, advanced rich-text formatting, animations, collaborative editing, recurring calendar events, system notifications, offline private-data sync, encrypted vault, binary version history and complete cloud-binary backups remain future work. Spreadsheet formulas are limited to the documented grammar and same-sheet references; CSV export contains evaluated values, not formulas. Editor records have a 240 KB client limit and existing database size limits. Backups contain private plaintext; store them securely. Print/PDF uses the browser print dialog. Local file access is never unrestricted and browser-mediated permissions may persist until revoked in site settings. No paid services were activated.
+## Existing functionality
+Amelia desktop, Benjamin private cloud files and permission-based local read/write, and Charlotte Office remain available. Local handles stay in session memory and original file overwrites require explicit confirmation. Office remains a first working suite rather than full DOCX/XLSX/PPTX compatibility; advanced features, offline private-data sync and real browser testing remain pending.
+
+## Deployment
+GitHub Pages should continue deploying from `amelia-dev` (root). After deployment, reload https://wyattggg2009.github.io/boron-os/ and check Update Center for build 1300. The stable main branch is unchanged. See docs/acceptance.md for real-browser testing.
