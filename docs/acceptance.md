@@ -21,3 +21,13 @@
 - Try offline shell after successful install. Private workspace data must not be available after reload without authentication.
 - Run node tests/smoke.cjs in CI or another Node-enabled environment (not required on your Chromebook); tests simulate DOM/API, not real rendering or networking.
 - Promote to main only after owner approves the working browser preview.
+
+## Benjamin 1.1.0 build 1100 manual acceptance
+- Reload Pages and confirm Update Center shows build 1100. Sign in using the existing owner account. Verify prior Amelia notes, settings and text files remain.
+- Open Explorer, create a custom virtual drive and two nested folders. Rename, move and copy a test file; reject duplicate names and circular folder moves. Try search, sorting, favorites and trash/restore.
+- Upload a small non-sensitive PNG and a binary file under 20 MiB. Preview the image, download both, compare original contents. Confirm Storage Manager usage changes. Trash, restore and permanently delete the test files via the UI; verify they disappear and storage usage decreases. Never delete real data in a test.
+- Edit a text file twice and restore an earlier version. Test legacy text file handling.
+- Disable and enable an optional app, pin it, add and remove an HTTPS web shortcut. Core apps must remain available.
+- With a separate approved test member (only if authorized), verify each account cannot access the other's objects and maintenance blocks member access. Verify the owner's existing account still works. Never expose real credentials.
+- Verify mobile layout, ChromeOS PWA shell, demo isolation and logout cleanup. No actual private file bytes are cached by the shell.
+- Review leaked-password protection warning and real storage quotas in Supabase before stable promotion.
