@@ -1,5 +1,37 @@
-# Boron OS — Daniel
-**Generation 1 / Version 1.3.0 / Build 1300 — development preview**
+# Boron OS — Evelyn
+**Generation 1 / Version 1.4.0 / Build 1400 — development preview**
+
+Your world. Redefined.
+
+Evelyn adds an opt-in browser-hosted worker and private automation queue. All existing accounts, workspace data, storage and Daniel messaging remain in place. No paid service or always-on cloud cron was activated.
+
+## Personal server
+Open Services → Personal Server → Start this browser. Give your browser a device label and leave the signed-in tab awake and connected. The browser polls every 20 seconds, updating a server-timestamped heartbeat and processing up to one due job per poll. Only one host is selected by the normal worker API per account; another browser can take over after a stop or 90-second stale lease. The old host cannot execute after replacement. There is no native server, listening network port, unrestricted command execution or device control. A stale host may resume when it returns if it has not been stopped or replaced.
+Use Ambient server mode for a dimmed clock and host status. Screen wake lock is requested when supported; the browser/OS may release it. Ambient is not device sleep or a security lock. Suspension, closure, sign-out, browser throttling, expired authentication or loss of internet can prevent job processing. Stop the worker or sign out when finished. Sign-out requests a best-effort lease release; if it fails, the lease becomes stale.
+
+## Automation and recovery
+- Notification: generate an in-app notice on the executing host (subject to do-not-disturb; no push delivery).
+- Health check: confirm the authenticated database worker can run, not an external uptime or hardware monitor.
+- Create task: insert a private task in Boron's existing workspace.
+- Prepare email draft: insert a private mail draft, with recipient, subject and body; does not send email.
+Set a due date/time or leave it blank for the next available poll. One-time actions are committed transactionally with execution history. Recurring notifications and checks may repeat at 5 minutes, 15 minutes, hourly, daily or weekly intervals; intervals are elapsed time, not calendar rules. Missed recurrences coalesce to one run when a host returns. Task and mail draft actions are one-time. A created item uses the job ID to avoid duplicate output for that job; resubmitting an uncertain queue request can create a separate job. No arbitrary scripts, network URLs or shell commands can be queued. Cancel queued jobs or explicitly retry failed jobs. Network failures retain queued jobs and trigger bounded retry backoff. A lost response may hide the local notice even though a job was committed; check the monitor before repeating an action.
+Service Monitor shows the most recent 100 run records and exports JSON. Automation shows the most recent 200 jobs by due date. History is operational, not a tamper-proof audit log. The authenticated account has access to its own queue rows, not another user's rows. Existing open task and mail views may need reopening to display newly created items; other devices may need to sign in again or refresh their workspace.
+
+## Remote controls
+From another device, sign into the same approved Boron account and open Services → Remote. View the last heartbeat, queue or manage jobs, and request that the current host stop. This cannot remotely start a closed browser, wake a sleeping computer, execute arbitrary instructions, or operate another account. Start a host explicitly on the device you want to use.
+
+## Email relay
+Open Services → Email Relay → Schedule email draft. The worker prepares a draft at or after the chosen time, and the relay lists saved drafts with copy controls for recipient, subject and body. Review the draft and paste the fields into Boron Mail's separate authorized Outlook client, then explicitly confirm sending there. No Microsoft credentials are passed to the worker, and no automatic sends or send retries are performed. Daniel's Microsoft registration and consent remain necessary; read the setup section below. This is scheduled draft preparation with manual authorized delivery, not an unattended email relay.
+
+## Validation
+The additive migration `supabase/evelyn-server.sql` is already applied. Three new RLS-protected tables store host lease, queue and run history; two security-invoker RPCs execute using the caller's RLS. No existing table or record was replaced. Transactional SQL tests verified exclusive host selection, task/draft outputs, recurring scheduling, repeated ticks, cross-account isolation, stop and maintenance denial; all synthetic fixtures rolled back. 58 simulated desktop/service checks and the existing 7 simulated Outlook checks pass. Real browser/device, multi-device and live Microsoft delivery remain untested. The existing leaked-password protection warning remains unchanged. No real emails were sent.
+
+## Deploy
+GitHub Pages should continue deploying from `amelia-dev` root. Reload https://wyattggg2009.github.io/boron-os/ after deployment; Update Center should show build 1400. Stable main is unchanged.
+
+---
+
+## Previous Daniel documentation and Microsoft setup
 
 Your world. Redefined.
 
@@ -39,5 +71,3 @@ The additive migration in supabase/daniel-communication.sql has already been app
 ## Existing functionality
 Amelia desktop, Benjamin private cloud files and permission-based local read/write, and Charlotte Office remain available. Local handles stay in session memory and original file overwrites require explicit confirmation. Office remains a first working suite rather than full DOCX/XLSX/PPTX compatibility; advanced features, offline private-data sync and real browser testing remain pending.
 
-## Deployment
-GitHub Pages should continue deploying from `amelia-dev` (root). After deployment, reload https://wyattggg2009.github.io/boron-os/ and check Update Center for build 1300. The stable main branch is unchanged. See docs/acceptance.md for real-browser testing.
