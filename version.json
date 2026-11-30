@@ -1,0 +1,8 @@
+{
+  "name": "Boron OS",
+  "generation": 2,
+  "release": "Liam",
+  "version": "2.1.0",
+  "build": 2100,
+  "channel": "development"
+}
