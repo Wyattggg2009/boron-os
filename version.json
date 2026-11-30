@@ -1,8 +1,8 @@
 {
   "name": "Boron OS",
-  "generation": 1,
-  "release": "Felix",
-  "version": "1.5.0",
-  "build": 1500,
+  "generation": 2,
+  "release": "Katherine",
+  "version": "2.0.0",
+  "build": 2000,
   "channel": "development"
 }
