@@ -1,3 +1,43 @@
+# Boron OS — Felix
+**Generation 1 / Version 1.5.0 / Build 1500 — development preview**
+
+Your world. Redefined.
+
+Felix adds a personal entertainment suite to the existing Boron workspace. No paid service, streaming subscription, external SDK or local installation was activated. Existing data, accounts, storage, messaging, Office and Evelyn automation remain intact.
+
+## Entertainment
+Open Entertainment in the launcher.
+- Music: audio playback, playlists, favorites, title/artist/album search, native volume and seeking, shuffle, repeat and optional auto-next.
+- Cinema: local and private cloud video playback, authorized direct HTTPS video URLs, fullscreen where supported, speed and saved position.
+- Radio: direct HTTPS audio streams, saved stations and three optional SomaFM presets (Groove Salad, Groove Salad Classic, Illinois Street Lounge), with links to provider websites and Radio Browser.
+- Photos: local/cloud images, photo albums, previous/next, five-second slideshow, fullscreen where supported.
+- Podcasts and Audiobooks: categorize audio by series/creator, organize collections, adjust speed and explicitly save playback position.
+- TV: external links to PBS, NASA+ and Library of Congress films. Not an embedded cable-TV or commercial DRM service.
+- Media Library: category counts, catalog metadata JSON export, forget all temporary local selections and collections.
+
+## Sources and privacy
+Select local files directly in a media app. Files stay in session memory (up to 300 selections, 2 GiB per local file) and are never uploaded by the player. Temporary collections support local files; saved collections support persistent cloud references and public URLs. Local selections, temporary collections and local saved positions disappear on sign-out/reload. Use Explorer if you explicitly want to upload a file; its existing 20 MiB object limit and 200 MiB advisory budget still apply. Add an existing cloud file in the media app to reference it without duplicate upload. Private cloud playback retrieves the authorized file as a blob; large files are not progressively streamed. Removing a catalog entry does not delete the original file. Save position explicitly to resume; saved catalog positions persist in your own workspace. Only one player is active at a time; closing its app or signing out stops playback and revokes its object URL. Background playback depends on browser and device behavior.
+
+Direct stream URLs must be HTTPS, public, without credentials, query strings, fragments, custom ports or obvious local-network hostnames. This is input validation, not a guarantee of destination identity; providers can redirect or change content. Selecting a stream contacts the third-party provider from your browser, which may see normal network information. The site's media CSP permits HTTPS media but does not broaden script or authenticated API access. Use only sources you are authorized to play. No scraping, DRM bypass, rehosting or stream downloading. Playback depends on codecs, server policies, availability and browser autoplay restrictions. No RSS discovery, commercial catalog, multi-audio selection, subtitles, transcoding or third-party account connection in this preview.
+
+Provider references:
+- https://somafm.com/groovesalad/directstreamlinks.html
+- https://somafm.com/gsclassic/directstreamlinks.html
+- https://somafm.com/illstreet/directstreamlinks.html
+- https://www.radio-browser.info/
+- https://librivox.org/
+- https://www.loc.gov/collections/national-jukebox/
+- https://www.nasa.gov/ways-to-watch/
+
+## Validation
+The additive migration supabase/felix-media.sql is already applied; it adds media and mediacollection record kinds to the existing private workspace. RLS policies unchanged. SQL fixtures verified inserts, progress updates, account isolation, and maintenance denial, then rolled back. 69 simulated desktop/service/media checks and 7 simulated Outlook checks pass. JavaScript and DOM ID validation also performed. Actual local playback, live radio, cloud media round-trip, native fullscreen, slideshow timing and mobile codec behavior still need real browser tests. Supabase's existing leaked-password protection warning remains unchanged.
+
+## Deployment
+GitHub Pages continues from amelia-dev (root). Reload https://wyattggg2009.github.io/boron-os/ after deployment and check Build 1500 in Update Center. Stable main remains unchanged.
+
+---
+
+## Previous release documentation
 # Boron OS — Evelyn
 **Generation 1 / Version 1.4.0 / Build 1400 — development preview**
 
