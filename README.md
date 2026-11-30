@@ -1,3 +1,23 @@
+# Boron OS — Liam
+**Generation 2 / Version 2.1.0 / Build 2100 — development preview**
+
+Liam replaces the former external-link Browser app with an in-app HTTPS viewer. Open Browser in the launcher. No extension, proxy, paid infrastructure or database migration is required.
+
+- Internal tabs (up to 12), pinned tabs, back/forward through requested addresses, reload, Home, search engine selection, session history and explicit account-synced bookmarks (up to 100). Switching tabs reloads their requested address; internal site navigation, redirects and page state cannot be tracked across origins.
+- Known commonly incompatible destinations show an in-app popup without attempting external navigation. This is a conservative compatibility list, not a live verification of every URL. Other destinations use a sandboxed iframe without popup or top-level navigation privileges. Because iframe load events do not prove success, Liam shows a dismissible unverified-display popup after load, a timeout notice, and a Page not displaying? control. Copy the requested address manually if desired. No automatic external tab or window is opened.
+- Initial addresses are HTTPS only. Embedded sites are isolated from Boron storage by an opaque sandbox origin, and do not receive delegated camera, microphone or location access. This may break sign-in, storage, media or other site features. Do not enter sensitive information in embedded pages. The address bar is the requested URL, not a verified destination; redirects and internal links cannot be inspected. URL validation is not a guarantee of a public destination.
+- Private tabs omit requested addresses from Boron's session history and cannot be bookmarked. Closing the Browser app or signing out clears in-memory tab/history state. This is not Chrome Incognito and does not erase browser caches, cookies or provider/network logs. Bookmarks are saved only on explicit confirmation in existing account preferences.
+- Boron Shield describes supported protections and real ChromeOS VPN setup. No VPN endpoint, tunnel, IP masking, kill switch or VPN verification is implemented; no simulated VPN connected state is shown.
+- This is not an independent browser engine. Website framing restrictions remain respected; native downloads manager, extensions, browser-wide history and unrestricted browsing are not implemented.
+- 83 simulated desktop tests passed (including 6 new browser checks); real iframe display, blocked-page behavior on actual Chromebook, bookmarks across devices and browser compatibility still require acceptance testing. Existing data and database schema unchanged. Stable main unchanged.
+
+Official references: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe and https://support.google.com/chromebook/answer/1282338.
+
+Reload https://wyattggg2009.github.io/boron-os/ after GitHub Pages deploys from amelia-dev; Update Center should show 2100.
+
+---
+
+## Previous release documentation
 # Boron OS — Katherine
 **Generation 2 / Version 2.0.0 / Build 2000 — development preview**
 

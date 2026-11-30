@@ -75,3 +75,8 @@
 - Save a harmless HTML/CSS/JS project; verify static preview does not execute scripts; export and inspect the files. Test mobile/tablet/console/server/developer profiles and actual controller diagnostics.
 - Build a city, advance a day, save and reopen. Create test budget entries, journal/capsule notes, wishlist, quiz result and project shortcuts. Use only synthetic data for tests.
 - Verify launcher search, release center, and prior real-browser acceptance steps. Stable promotion requires separate real-device review.
+
+## Liam 2.1.0 Build 2100
+- Reload, open Browser, navigate to example.com and dismiss the unverified display notice if the page renders. Navigate to GitHub or Google: verify internal notice and no external tab. Test Page not displaying? and timeout. Verify embedded links cannot open popups or navigate the parent.
+- Test back/forward, tab creation and closure, pins, bookmarks and private history. Test bookmark synchronization with the same account on another device; do not bookmark URLs with sensitive information. Sign out and confirm frames/history are cleared.
+- Open Shield and confirm it never claims VPN protection. Actual ChromeOS VPN setup must use an authorized external provider and system settings.
