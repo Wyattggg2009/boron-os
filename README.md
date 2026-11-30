@@ -1,3 +1,45 @@
+# Boron OS — Katherine
+**Generation 2 / Version 2.0.0 / Build 2000 — development preview**
+
+Your world. Redefined.
+
+This consolidated update implements initial working browser versions of the Gabriella, Henry, Isabella, James and Katherine milestones on top of Felix. It does not certify completion of every feature in the original master blueprint. No new paid services have been activated. Existing data and accounts are retained.
+
+## Gabriella — Gaming
+Open Gaming. Play tic-tac-toe against a computer or locally with two players, Memory Match, and the Boron Reactor clicker. Save tic-tac-toe and clicker progress explicitly; Memory Match saves its best completed score. Gaming Records shows personal saved scores and basic achievements, not verified competitive leaderboards.
+Multiplayer is invited, asynchronous tic-tac-toe: two approved members opt into the Messages directory; one invites, the other accepts or declines. The database enforces the correct actor, one empty cell per turn, immutable participants and terminal game results. Rooms are private to participants, persist across sessions and refresh every 15 seconds while the window is open and the page is visible. No real-time action games, public matchmaking, chat inside rooms, advanced board games or cross-game economy. Game Studio is the same source editor with a game template; it does not run user JavaScript inside Boron.
+
+## Henry — Assistant
+Workspace guide is a rule-based launcher helper and is available without a model. Optional on-device generation uses the browser's LanguageModel Prompt API if exposed and supported. Chrome may require a model download and suitable hardware (including supported Chromebook Plus configurations); ask explicitly before using it. No API key or paid backend is configured. Only typed prompts are submitted, with no automatic workspace access, tool execution or cloud fallback. Browser-provided speech synthesis is optional and voices may use a network. The external ChatGPT shortcut is independent. See https://developer.chrome.com/docs/ai/prompt-api and https://developer.chrome.com/docs/ai/get-started. Actual on-device generation has not been tested on your Chromebook.
+
+## Isabella — Developer Studio
+Edit and explicitly save HTML, CSS and JavaScript source projects in your own workspace; reopen saved projects, preview static HTML/CSS in a sandboxed iframe, export a standalone HTML file or project JSON. Preview scripts are disabled; exported code can run when opened separately. Only open/export trusted code. GitHub and Supabase links launch their official sites; no OAuth integration, remote publishing, database editing, live JavaScript execution, version control or unrestricted shell is implemented. No credentials are collected.
+
+## James — Device Editions
+Auto, Desktop, Mobile, Tablet, Console, Server and Developer interface profiles. Mobile/tablet maximize windows, console enlarges launcher targets, server/developer emphasize their corresponding panels. Includes viewport, touch, local picker, wake-lock and gamepad capability checks, fullscreen request and a controller button/axis test. No native device access, remote hardware controls, PS4-specific compatibility certification or gamepad navigation engine. Actual hardware compatibility depends on the browser. Shared account storage remains unchanged.
+
+## Katherine — Personal world and additional applications
+- Boron World: 6×6 personal 2D city, five building types, fictional coins, population, construction costs, daily income and saved city. Not a multiplayer 3D civilization or real economy.
+- Finance: private income/expense tracker, balance and CSV export, not a real bank.
+- Academy: five-question knowledge quiz and saved results.
+- Journal and Time Capsule: dated private notes with export, not encrypted or time-locked.
+- Marketplace Wishlist: saved descriptions, estimated prices and optional HTTPS listings; no transactions or sellers.
+- Connected Workspaces: user-supplied shortcuts for The Pack, All Club Credit Union, OHANA-626, Orvexalia, GitHub and Supabase. No shared authentication or cross-project data transfer.
+- Generation 2 launcher, expanded workspace search, release history and Update Center.
+
+## Database and testing
+The additive migration supabase/katherine.sql is already applied. It extends the existing private workspace kind constraint and adds one RLS-protected multiplayer table, with a security-invoker validation trigger. Existing rows and policies remain. Transactional SQL checks verified eight new record types, invitation consent, correct turns, illegal multi-cell move rejection, winner calculation, unrelated-account denial and maintenance denial. Synthetic fixtures rolled back.
+77 simulated desktop tests and 7 simulated Outlook checks passed before final release metadata changes; run the current saved test suite to repeat. Real Chromebook, phone, console, AI model, browser media and two-account live game acceptance are still pending. Supabase Security Advisor continues to flag disabled leaked-password protection. Existing authentication settings remain unchanged.
+
+## Deployment
+GitHub Pages continues from amelia-dev (root). Reload https://wyattggg2009.github.io/boron-os/ after deployment. Update Center should show Build 2000. Stable main is unchanged. No installation or terminal required to use Boron.
+
+## Remaining roadmap work
+The initial releases are not a full native OS or complete master blueprint. Missing advanced features include full 3D world, advanced multiplayer games, real-time action play, extensive game creation, verified competitive scores, cloud AI integrations, voice input, full developer toolchain and JavaScript runtime, native console support, complete backups and offline private-data sync, live Outlook registration and real-device acceptance. Other projects were not changed.
+
+---
+
+## Previous release documentation
 # Boron OS — Felix
 **Generation 1 / Version 1.5.0 / Build 1500 — development preview**
 

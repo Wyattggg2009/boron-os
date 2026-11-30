@@ -67,3 +67,11 @@
 - Upload a small authorized test media file in Explorer, add it as a cloud reference, play, save position, sign out/in and verify resume. Confirm no duplicate binary objects. Remove catalog entry and verify source remains.
 - Add SomaFM preset, select to play; confirm no autoplay before selection and stop. Try a permitted direct HTTPS source, and invalid URL rejection. Verify provider links open separately.
 - Check podcast and audiobook categorization, saved collections/favorites, search, metadata export and single-player cleanup on app close/sign-out. Test real Chromebook/mobile codecs and storage limits. Review existing security advisor warning.
+
+## Katherine 2.0.0 build 2000 acceptance
+- Reload and verify Build 2000; sign in to existing account; check files, Office, messaging, automation and media records.
+- Play tic-tac-toe, Memory Match, Reactor; save progress and reopen. With two consenting approved test accounts, opt into Messages, invite and accept a multiplayer game, play turns and verify persisted outcome. A third account must not see the room.
+- Use Assistant workspace guide and check whether the actual device exposes the Prompt API. Do not initiate the model download unless desired. Confirm no workspace data is submitted automatically.
+- Save a harmless HTML/CSS/JS project; verify static preview does not execute scripts; export and inspect the files. Test mobile/tablet/console/server/developer profiles and actual controller diagnostics.
+- Build a city, advance a day, save and reopen. Create test budget entries, journal/capsule notes, wishlist, quiz result and project shortcuts. Use only synthetic data for tests.
+- Verify launcher search, release center, and prior real-browser acceptance steps. Stable promotion requires separate real-device review.
