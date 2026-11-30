@@ -52,3 +52,11 @@
 - Register a personal Microsoft SPA as described in README. Open the independent Outlook tab, verify exact redirect and public client ID, consent, connected identity, inbox and sent items, safe text rendering. Test canceling a send. Only send to your own explicitly chosen test address if you want to verify real delivery. Disconnect and verify mailbox cleared. Revoke consent if desired.
 - Save your own verified The Pack URL and verify external launch. No native calls or shared account integration in this preview.
 - Check mobile and Chromebook layout, session logout, polling, PWA, existing local writing and cloud storage behavior. Review the password protection warning.
+
+## Evelyn 1.4.0 build 1400 acceptance
+- Reload and verify 1400. Sign into existing account and verify files and Office records.
+- Open Services → Personal Server. Start browser host, verify heartbeat, schedule a notice and a harmless test task, wait for due processing and reopen Tasks to verify the output. Check recurring interval and cancel it after a run.
+- Schedule a harmless draft addressed to your own test address, verify the draft appears in Email Relay. No email should be sent automatically. Copy fields and review in the independently authorized Outlook tab; only send if you deliberately choose to.
+- Disconnect the network temporarily, queue work before disconnection and verify it remains queued until reconnection. Check Service Monitor and retry a failed test job if available. Never retry an uncertain email send.
+- Sign in on another device with the same account, verify heartbeat and remote stop; ensure a second host is rejected while the first lease is fresh. After stopping, explicitly start a new host and verify the old one cannot execute. Sign out and verify local worker stopped. Test with disposable accounts for cross-account isolation and maintenance.
+- Start host and enter ambient mode; check status, wake-lock permission and return to desktop. Verify behavior when tab sleeps or is closed; do not assume background processing. Review actual Supabase usage and existing password warning.
