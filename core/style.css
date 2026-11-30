@@ -18,3 +18,6 @@
 
 /* Evelyn service tools */
 .server-job{border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.server-job p{margin:4px 0}.server-job button{margin:4px 4px 0 0}#ambientServer{font-size:13px;color:#94b2d9;letter-spacing:.03em}
+
+/* Felix entertainment */
+.media-stage{display:flex;justify-content:center;align-items:center;background:#13213a;border-radius:12px;min-height:85px;overflow:hidden;margin:10px 0}.media-stage:empty{min-height:0}.media-player{display:block;width:100%;max-height:420px}.media-stage audio{margin:12px;max-width:95%}.media-photo{display:block;max-width:100%;max-height:420px;object-fit:contain}.media-list{display:grid;gap:8px;margin:12px 0}.media-row{border:1px solid var(--border);border-radius:10px;padding:9px;background:var(--surface);overflow-wrap:anywhere}.media-row .media-title{font-weight:650;text-align:left;width:100%;background:#397bff12}.media-row small{display:block;margin:5px}.media-row .row{flex-wrap:wrap}.media-add{border-top:1px solid var(--border);padding-top:10px}.media-sources a{display:block;margin:8px 0;color:var(--accent);overflow-wrap:anywhere}.media-stage video{background:#000}.media-row button{font-size:.85rem}
