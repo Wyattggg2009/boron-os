@@ -60,3 +60,10 @@
 - Disconnect the network temporarily, queue work before disconnection and verify it remains queued until reconnection. Check Service Monitor and retry a failed test job if available. Never retry an uncertain email send.
 - Sign in on another device with the same account, verify heartbeat and remote stop; ensure a second host is rejected while the first lease is fresh. After stopping, explicitly start a new host and verify the old one cannot execute. Sign out and verify local worker stopped. Test with disposable accounts for cross-account isolation and maintenance.
 - Start host and enter ambient mode; check status, wake-lock permission and return to desktop. Verify behavior when tab sleeps or is closed; do not assume background processing. Review actual Supabase usage and existing password warning.
+
+## Felix 1.5.0 build 1500 acceptance
+- Reload and confirm 1500; verify previous apps and records remain.
+- Select disposable local MP3, MP4 and PNG files in Music, Cinema and Photos. Verify playback, seek, volume, speed, next/previous, shuffle, repeat, photo slideshow and fullscreen where supported. Create a temporary collection and verify logout clears it without uploading.
+- Upload a small authorized test media file in Explorer, add it as a cloud reference, play, save position, sign out/in and verify resume. Confirm no duplicate binary objects. Remove catalog entry and verify source remains.
+- Add SomaFM preset, select to play; confirm no autoplay before selection and stop. Try a permitted direct HTTPS source, and invalid URL rejection. Verify provider links open separately.
+- Check podcast and audiobook categorization, saved collections/favorites, search, metadata export and single-player cleanup on app close/sign-out. Test real Chromebook/mobile codecs and storage limits. Review existing security advisor warning.
